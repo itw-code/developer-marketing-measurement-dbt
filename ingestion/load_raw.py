@@ -40,10 +40,10 @@ FX_API_URL = "https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,IDR,CAD"
 
 # Fallback data (used if API calls fail)
 FALLBACK_GITHUB = {
-    "stargazers_count": 72000,
-    "forks_count": 4500,
-    "open_issues_count": 120,
-    "subscribers_count": 1800,
+    "stars": 72000,
+    "forks": 4500,
+    "open_issues": 120,
+    "watchers": 1800,
 }
 
 FALLBACK_HN_STORIES = [
@@ -212,10 +212,10 @@ def fetch_github_data():
     try:
         data = fetch_json(GITHUB_API_URL)
         return {
-            "stars": data.get("stargazers_count", FALLBACK_GITHUB["stargazers_count"]),
-            "forks": data.get("forks_count", FALLBACK_GITHUB["forks_count"]),
-            "open_issues": data.get("open_issues_count", FALLBACK_GITHUB["open_issues_count"]),
-            "watchers": data.get("subscribers_count", FALLBACK_GITHUB["subscribers_count"]),
+            "stars": data.get("stargazers_count", FALLBACK_GITHUB["stars"]),
+            "forks": data.get("forks_count", FALLBACK_GITHUB["forks"]),
+            "open_issues": data.get("open_issues_count", FALLBACK_GITHUB["open_issues"]),
+            "watchers": data.get("subscribers_count", FALLBACK_GITHUB["watchers"]),
         }
     except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError) as e:
         log_warning(f"GitHub API failed ({e}). Using fallback data.")
